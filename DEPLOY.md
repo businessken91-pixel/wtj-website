@@ -5,8 +5,10 @@ publishes it to Cloudflare Pages automatically.
 
 ## One-time setup
 
-The workflow needs three values before its first run. Nothing else is required —
-no build service, no npm, no Node toolchain.
+The workflow needs three values before it can publish. Until they exist it still
+runs: it rebuilds, checks the output, and passes — it just skips the publish
+step and prints what is missing. Nothing else is required — no build service, no
+npm, no Node toolchain.
 
 **1. Create a Cloudflare API token**
 

@@ -22,6 +22,14 @@ permissions:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    env:
+      # Publishing is skipped until all three repository settings exist, so the
+      # build and its checks still run — and still pass — before Cloudflare is
+      # wired up. Without this the workflow fails on every push from the moment
+      # it lands, which says nothing about whether the site is actually broken.
+      CONFIGURED: ${{ secrets.CLOUDFLARE_API_TOKEN != ''
+        && secrets.CLOUDFLARE_ACCOUNT_ID != ''
+        && vars.CLOUDFLARE_PROJECT_NAME != '' }}
     steps:
       - uses: actions/checkout@v4
 
@@ -68,6 +76,7 @@ jobs:
           exit $missing
 
       - name: Publish
+        if: env.CONFIGURED == 'true'
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -76,3 +85,13 @@ jobs:
             pages deploy dist
             --project-name=${{ vars.CLOUDFLARE_PROJECT_NAME }}
             --branch=${{ github.head_ref || github.ref_name }}
+
+      - name: Explain why publishing was skipped
+        if: env.CONFIGURED != 'true'
+        run: |
+          echo "::notice::Built and verified, but not published — Cloudflare is not configured yet."
+          echo "Set these in Settings -> Secrets and variables -> Actions:"
+          echo "  secret   CLOUDFLARE_API_TOKEN     (Cloudflare -> My Profile -> API Tokens)"
+          echo "  secret   CLOUDFLARE_ACCOUNT_ID    (Workers & Pages -> Account ID)"
+          echo "  variable CLOUDFLARE_PROJECT_NAME  (the Pages project name)"
+          echo "See DEPLOY.md. This step will disappear once all three are present."
