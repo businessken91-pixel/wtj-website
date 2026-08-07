@@ -1,0 +1,25 @@
+# Agent skill tooling — installed on demand, never vendored.
+#
+# These directories hold third-party agent instructions, not site code, and
+# nothing here affects what visitors see. Keeping them out of the repo avoids
+# carrying megabytes of tooling in the history forever.
+#
+# Reinstall when needed:
+#   npx skills add vercel-labs/agent-skills
+#
+# Marketplace-based plugins install to user scope (~/.claude) and never touch
+# this repo:
+#   claude plugin marketplace add addyosmani/web-quality-skills
+#   claude plugin install web-quality-skills@addy-web-quality-skills
+.agents/
+.claude/
+skills-lock.json
+
+# OS and editor cruft — easy to upload by accident through the GitHub web UI
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*~
+.idea/
+.vscode/
