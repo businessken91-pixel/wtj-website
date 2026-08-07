@@ -132,6 +132,20 @@ html{scroll-behavior:smooth}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
   clip:rect(0 0 0 0);white-space:nowrap;border:0}
 
+/* ── ICONS ── */
+/* Lucide sprite, referenced with <use>. Sized to the text it sits beside and
+   inheriting its colour, so icons never fight the surrounding type. */
+.ico{width:1.05em;height:1.05em;display:inline-block;vertical-align:-0.16em;
+  flex:none;stroke:currentColor;fill:none;stroke-width:2;
+  stroke-linecap:round;stroke-linejoin:round}
+/* Standalone icons — card headers, news thumbnails — read as a graphic, not a glyph */
+.news-icon .ico,.c-icon .ico,.info-icon .ico{width:1em;height:1em;vertical-align:-0.12em}
+
+/* Jamaica flag, drawn rather than relying on the emoji: Windows ships no
+   country flag glyphs, so the flag emoji renders there as the bare letters "JM". */
+.flag-jm{width:1.45em;height:0.725em;display:inline-block;vertical-align:-0.06em;
+  flex:none;border-radius:1px;box-shadow:0 0 0 1px rgba(0,0,0,0.14)}
+
 /* Respect the OS "reduce motion" setting */
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
@@ -561,6 +575,33 @@ footer{background:var(--black);color:rgba(255,255,255,0.55);padding:56px 28px 28
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
 
+<!-- Icon sprite: Lucide (ISC). Defined once, referenced with <use>. -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /> <rect x="2" y="4" width="20" height="16" rx="2" /></symbol>
+  <symbol id="i-flag-jm" viewBox="0 0 24 12"><rect width="24" height="12" fill="#FED100"/><path d="M0 1.15 L10.1 6 L0 10.85 Z" fill="#0A0A0A"/><path d="M24 1.15 L13.9 6 L24 10.85 Z" fill="#0A0A0A"/><path d="M1.55 0 L12 5.0 L22.45 0 Z" fill="#007749"/><path d="M1.55 12 L12 7.0 L22.45 12 Z" fill="#007749"/></symbol>
+  <symbol id="i-medal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.21 15 2.66 7.14a2 2 0 0 1 .13-2.2L4.4 2.8A2 2 0 0 1 6 2h12a2 2 0 0 1 1.6.8l1.6 2.14a2 2 0 0 1 .14 2.2L16.79 15" /> <path d="M11 12 5.12 2.2" /> <path d="m13 12 5.88-9.8" /> <path d="M8 7h8" /> <circle cx="12" cy="17" r="5" /> <path d="M12 18v-2h-.5" /></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /> <circle cx="12" cy="12" r="6" /> <circle cx="12" cy="12" r="2" /></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" /></symbol>
+  <symbol id="i-map-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></symbol>
+  <symbol id="i-swords" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5" /> <line x1="13" x2="19" y1="19" y2="13" /> <line x1="16" x2="20" y1="16" y2="20" /> <line x1="19" x2="21" y1="21" y2="19" /> <polyline points="14.5 6.5 18 3 21 3 21 6 17.5 9.5" /> <line x1="5" x2="9" y1="14" y2="18" /> <line x1="7" x2="4" y1="17" y2="20" /> <line x1="3" x2="5" y1="19" y2="21" /></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <path d="M16 3.128a4 4 0 0 1 0 7.744" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <circle cx="9" cy="7" r="4" /></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" /> <circle cx="12" cy="7" r="4" /></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2" /> <path d="M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2" /> <path d="M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3" /> <path d="M4 22h16" /> <path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z" /> <path d="M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3" /></symbol>
+  <symbol id="i-file-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></symbol>
+  <symbol id="i-scroll-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 12h-5" /> <path d="M15 8h-5" /> <path d="M19 17V5a2 2 0 0 0-2-2H4" /> <path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3" /></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /> <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /> <path d="M2 12h20" /></symbol>
+  <symbol id="i-school" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 21v-3a2 2 0 0 0-4 0v3" /> <path d="M18 4.933V21" /> <path d="m4 6 7.106-3.79a2 2 0 0 1 1.788 0L20 6" /> <path d="m6 11-3.52 2.147a1 1 0 0 0-.48.854V19a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a1 1 0 0 0-.48-.853L18 11" /> <path d="M6 4.933V21" /> <circle cx="12" cy="9" r="2" /></symbol>
+  <symbol id="i-id-card" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 10h2" /> <path d="M16 14h2" /> <path d="M6.17 15a3 3 0 0 1 5.66 0" /> <circle cx="9" cy="11" r="2" /> <rect x="2" y="5" width="20" height="14" rx="2" /></symbol>
+  <symbol id="i-landmark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 18v-7" /> <path d="M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z" /> <path d="M14 18v-7" /> <path d="M18 18v-7" /> <path d="M3 22h18" /> <path d="M6 18v-7" /></symbol>
+  <symbol id="i-briefcase" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" /> <rect width="20" height="14" x="2" y="6" rx="2" /></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z" /> <circle cx="12" cy="13" r="3" /></symbol>
+  <symbol id="i-book-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" /></symbol>
+  <symbol id="i-graduation-cap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" /> <path d="M22 10v6" /> <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" /></symbol>
+  <symbol id="i-megaphone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z" /> <path d="M6 14a12 12 0 0 0 2.4 7.2 2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14" /> <path d="M8 6v8" /></symbol>
+  <symbol id="i-handshake" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m11 17 2 2a1 1 0 1 0 3-3" /> <path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4" /> <path d="m21 3 1 11h-2" /> <path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3" /> <path d="M3 4h8" /></symbol>
+</svg>
+
+
 <!-- NAV -->
 <nav id="main-nav" aria-label="Primary">
   <div class="nav-inner">
@@ -655,32 +696,32 @@ footer{background:var(--black);color:rgba(255,255,255,0.55);padding:56px 28px 28
     <div class="container">
       <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px">
         <div class="school-card" style="cursor:pointer;text-align:center;padding:28px 20px" onclick="showPage('about')" role="button" tabindex="0">
-          <div style="font-size:32px;margin-bottom:10px">📜</div>
+          <div style="font-size:32px;margin-bottom:10px"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-scroll-text"/></svg></div>
           <div class="sc-name">About WTJ</div>
           <div class="sc-loc">History &amp; Governance</div>
         </div>
         <div class="school-card" style="cursor:pointer;text-align:center;padding:28px 20px" onclick="showPage('executive')" role="button" tabindex="0">
-          <div style="font-size:32px;margin-bottom:10px">👔</div>
+          <div style="font-size:32px;margin-bottom:10px"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-briefcase"/></svg></div>
           <div class="sc-name">Executive</div>
           <div class="sc-loc">Leadership &amp; Committee</div>
         </div>
         <div class="school-card" style="cursor:pointer;text-align:center;padding:28px 20px" onclick="showPage('athletes')" role="button" tabindex="0">
-          <div style="font-size:32px;margin-bottom:10px">🥋</div>
+          <div style="font-size:32px;margin-bottom:10px"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-swords"/></svg></div>
           <div class="sc-name">Athletes</div>
           <div class="sc-loc">Team Jamaica</div>
         </div>
         <div class="school-card" style="cursor:pointer;text-align:center;padding:28px 20px" onclick="showPage('schools')" role="button" tabindex="0">
-          <div style="font-size:32px;margin-bottom:10px">🏫</div>
+          <div style="font-size:32px;margin-bottom:10px"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-school"/></svg></div>
           <div class="sc-name">Schools</div>
           <div class="sc-loc">Find a Club Near You</div>
         </div>
         <div class="school-card" style="cursor:pointer;text-align:center;padding:28px 20px" onclick="showPage('events')" role="button" tabindex="0">
-          <div style="font-size:32px;margin-bottom:10px">🏆</div>
+          <div style="font-size:32px;margin-bottom:10px"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-trophy"/></svg></div>
           <div class="sc-name">Events</div>
           <div class="sc-loc">Competitions &amp; Calendar</div>
         </div>
         <div class="school-card" style="cursor:pointer;text-align:center;padding:28px 20px" onclick="showPage('membership')" role="button" tabindex="0">
-          <div style="font-size:32px;margin-bottom:10px">🎽</div>
+          <div style="font-size:32px;margin-bottom:10px"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-id-card"/></svg></div>
           <div class="sc-name">Membership</div>
           <div class="sc-loc">Join WTJ Today</div>
         </div>
@@ -698,7 +739,7 @@ footer{background:var(--black);color:rgba(255,255,255,0.55);padding:56px 28px 28
 
       <!-- Tabs -->
       <div class="media-tabs">
-        <button class="media-tab active" onclick="switchMediaTab('photos',this)">📸 &nbsp;Photos</button>
+        <button class="media-tab active" onclick="switchMediaTab('photos',this)"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-camera"/></svg> &nbsp;Photos</button>
         <button class="media-tab" onclick="switchMediaTab('videos',this)">▶ &nbsp;Videos</button>
       </div>
 
@@ -709,7 +750,7 @@ footer{background:var(--black);color:rgba(255,255,255,0.55);padding:56px 28px 28
           <!-- Featured large photo -->
           <div class="photo-item">
             <div class="photo-placeholder">
-              <span class="photo-icon">🏆</span>
+              <span class="photo-icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-trophy"/></svg></span>
             </div>
             <span class="photo-badge">Featured</span>
             <div class="photo-caption">
@@ -721,7 +762,7 @@ footer{background:var(--black);color:rgba(255,255,255,0.55);padding:56px 28px 28
           <!-- Smaller photos -->
           <div class="photo-item">
             <div class="photo-placeholder">
-              <span class="photo-icon">🥋</span>
+              <span class="photo-icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-swords"/></svg></span>
             </div>
             <div class="photo-caption">
               <div class="photo-caption-title">National Training Camp</div>
@@ -730,7 +771,7 @@ footer{background:var(--black);color:rgba(255,255,255,0.55);padding:56px 28px 28
           </div>
           <div class="photo-item">
             <div class="photo-placeholder">
-              <span class="photo-icon">🇯🇲</span>
+              <span class="photo-icon"><svg class="flag-jm" role="img" aria-label="Jamaica"><use href="#i-flag-jm"/></svg></span>
             </div>
             <div class="photo-caption">
               <div class="photo-caption-title">Team Jamaica</div>
@@ -739,7 +780,7 @@ footer{background:var(--black);color:rgba(255,255,255,0.55);padding:56px 28px 28
           </div>
           <div class="photo-item">
             <div class="photo-placeholder">
-              <span class="photo-icon">🎽</span>
+              <span class="photo-icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-id-card"/></svg></span>
             </div>
             <div class="photo-caption">
               <div class="photo-caption-title">Dakar 2026 Pathway</div>
@@ -748,7 +789,7 @@ footer{background:var(--black);color:rgba(255,255,255,0.55);padding:56px 28px 28
           </div>
           <div class="photo-item">
             <div class="photo-placeholder">
-              <span class="photo-icon">🏅</span>
+              <span class="photo-icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-medal"/></svg></span>
             </div>
             <div class="photo-caption">
               <div class="photo-caption-title">Belt Grading Ceremony</div>
@@ -758,7 +799,7 @@ footer{background:var(--black);color:rgba(255,255,255,0.55);padding:56px 28px 28
 
         </div>
         <div class="photo-upload-cta" onclick="showPage('contact')" role="button" tabindex="0">
-          <div style="font-size:28px;margin-bottom:8px">📷</div>
+          <div style="font-size:28px;margin-bottom:8px"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-camera"/></svg></div>
           <div style="font-family:var(--font-h);font-size:12px;font-weight:700;color:rgba(255,255,255,0.5);letter-spacing:1px;margin-bottom:4px">Submit Your Photos</div>
           <div style="font-size:12px;color:rgba(255,255,255,0.25)">Are you a WTJ athlete or school? Contact us to have your images featured here.</div>
         </div>
@@ -907,10 +948,10 @@ footer{background:var(--black);color:rgba(255,255,255,0.55);padding:56px 28px 28
             <p>Through member schools in Jamaica and overseas, WTJ runs programs for students from age 5 through adult. Alongside the sport, instructors teach the five tenets of Taekwondo: courtesy, integrity, perseverance, self-control, and indomitable spirit.</p>
           </div>
           <div class="about-pillars">
-            <div class="pillar"><div class="pillar-icon">🥋</div><div class="pillar-title">Kukkiwon Certified</div><div class="pillar-text">Official global belt certification recognized by the Kukkiwon, Seoul, Korea.</div></div>
-            <div class="pillar"><div class="pillar-icon">🏅</div><div class="pillar-title">Olympic Pathway</div><div class="pillar-text">Athletes compete on the WT ranking system toward Olympic qualification.</div></div>
-            <div class="pillar"><div class="pillar-icon">🇯🇲</div><div class="pillar-title">National Recognition</div><div class="pillar-text">Jamaica's sole recognized federation under World Taekwondo and the JOA.</div></div>
-            <div class="pillar"><div class="pillar-icon">📚</div><div class="pillar-title">Youth Development</div><div class="pillar-text">Structured programs building character, discipline, and athletic excellence.</div></div>
+            <div class="pillar"><div class="pillar-icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-swords"/></svg></div><div class="pillar-title">Kukkiwon Certified</div><div class="pillar-text">Official global belt certification recognized by the Kukkiwon, Seoul, Korea.</div></div>
+            <div class="pillar"><div class="pillar-icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-medal"/></svg></div><div class="pillar-title">Olympic Pathway</div><div class="pillar-text">Athletes compete on the WT ranking system toward Olympic qualification.</div></div>
+            <div class="pillar"><div class="pillar-icon"><svg class="flag-jm" role="img" aria-label="Jamaica"><use href="#i-flag-jm"/></svg></div><div class="pillar-title">National Recognition</div><div class="pillar-text">Jamaica's sole recognized federation under World Taekwondo and the JOA.</div></div>
+            <div class="pillar"><div class="pillar-icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-book-open"/></svg></div><div class="pillar-title">Youth Development</div><div class="pillar-text">Structured programs building character, discipline, and athletic excellence.</div></div>
           </div>
         </div>
         <div class="about-sidebar">
@@ -928,10 +969,10 @@ footer{background:var(--black);color:rgba(255,255,255,0.55);padding:56px 28px 28
           </div>
           <div class="docs-card">
             <div class="docs-card-title">Official Documents</div>
-            <div class="doc-item"><div class="doc-icon">📄</div><span>WTJ Constitution</span></div>
-            <div class="doc-item"><div class="doc-icon">📄</div><span>Membership &amp; Affiliation Guidelines</span></div>
-            <div class="doc-item"><div class="doc-icon">📄</div><span>Code of Conduct &amp; Ethics Policy</span></div>
-            <div class="doc-item"><div class="doc-icon">📄</div><span>Annual Report 2025</span></div>
+            <div class="doc-item"><div class="doc-icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-file-text"/></svg></div><span>WTJ Constitution</span></div>
+            <div class="doc-item"><div class="doc-icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-file-text"/></svg></div><span>Membership &amp; Affiliation Guidelines</span></div>
+            <div class="doc-item"><div class="doc-icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-file-text"/></svg></div><span>Code of Conduct &amp; Ethics Policy</span></div>
+            <div class="doc-item"><div class="doc-icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-file-text"/></svg></div><span>Annual Report 2025</span></div>
           </div>
         </div>
       </div>
@@ -989,7 +1030,7 @@ footer{background:var(--black);color:rgba(255,255,255,0.55);padding:56px 28px 28
       <div class="president-card">
         <div class="president-photo">KC</div>
         <div class="pres-content">
-          <span class="pres-badge">⭐ President</span>
+          <span class="pres-badge"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-star"/></svg> President</span>
           <div class="pres-name">Master Kenroy Clarke</div>
           <div class="pres-title">President — World Taekwondo Jamaica &nbsp;·&nbsp; Director &amp; Head Instructor — World Taekwondo Mandeville</div>
           <p class="pres-bio">Master Kenroy Clarke is the President of World Taekwondo Jamaica and the founder and Head Instructor of World Taekwondo Mandeville (WTM), based at Church Teachers' College in Mandeville. He has been building Jamaica's national taekwondo program since 2017, under the mentorship of Grandmaster Christopher Chok. Mr. Clarke has a background in Sports Administration and ICT. He secured the federation's JOA and SDF funding, opened the partnership with the Korean Embassy, and put Jamaica's first Youth Olympic pathway athletes into international competition.</p>
@@ -1185,7 +1226,7 @@ footer{background:var(--black);color:rgba(255,255,255,0.55);padding:56px 28px 28
 
       <div class="athletes-grid" id="athletes-grid">
         <div class="ath-card" data-cat="olympic junior">
-          <div class="ath-photo">DW<span class="ath-flag">🇯🇲</span></div>
+          <div class="ath-photo">DW<span class="ath-flag"><svg class="flag-jm" role="img" aria-label="Jamaica"><use href="#i-flag-jm"/></svg></span></div>
           <div class="ath-body">
             <div class="ath-name">Damar Walker</div>
             <div class="ath-cat">Cadet / Junior — Kyorugi</div>
@@ -1196,7 +1237,7 @@ footer{background:var(--black);color:rgba(255,255,255,0.55);padding:56px 28px 28
           </div>
         </div>
         <div class="ath-card" data-cat="olympic junior">
-          <div class="ath-photo">SA<span class="ath-flag">🇯🇲</span></div>
+          <div class="ath-photo">SA<span class="ath-flag"><svg class="flag-jm" role="img" aria-label="Jamaica"><use href="#i-flag-jm"/></svg></span></div>
           <div class="ath-body">
             <div class="ath-name">Sabrina Allen</div>
             <div class="ath-cat">Cadet / Junior — Kyorugi</div>
@@ -1207,7 +1248,7 @@ footer{background:var(--black);color:rgba(255,255,255,0.55);padding:56px 28px 28
           </div>
         </div>
         <div class="ath-card" data-cat="senior">
-          <div class="ath-photo">DB<span class="ath-flag">🇯🇲</span></div>
+          <div class="ath-photo">DB<span class="ath-flag"><svg class="flag-jm" role="img" aria-label="Jamaica"><use href="#i-flag-jm"/></svg></span></div>
           <div class="ath-body">
             <div class="ath-name">Daniel Balli</div>
             <div class="ath-cat">Senior — Kyorugi</div>
@@ -1218,7 +1259,7 @@ footer{background:var(--black);color:rgba(255,255,255,0.55);padding:56px 28px 28
           </div>
         </div>
         <div class="ath-card" data-cat="senior">
-          <div class="ath-photo">BS<span class="ath-flag">🇯🇲</span></div>
+          <div class="ath-photo">BS<span class="ath-flag"><svg class="flag-jm" role="img" aria-label="Jamaica"><use href="#i-flag-jm"/></svg></span></div>
           <div class="ath-body">
             <div class="ath-name">Brandon Sealy</div>
             <div class="ath-cat">Senior — Kyorugi</div>
@@ -1229,7 +1270,7 @@ footer{background:var(--black);color:rgba(255,255,255,0.55);padding:56px 28px 28
           </div>
         </div>
         <div class="ath-card" data-cat="junior">
-          <div class="ath-photo">NJ<span class="ath-flag">🇯🇲</span></div>
+          <div class="ath-photo">NJ<span class="ath-flag"><svg class="flag-jm" role="img" aria-label="Jamaica"><use href="#i-flag-jm"/></svg></span></div>
           <div class="ath-body">
             <div class="ath-name">Ne-yo Jacobs</div>
             <div class="ath-cat">Junior — Kyorugi</div>
@@ -1240,7 +1281,7 @@ footer{background:var(--black);color:rgba(255,255,255,0.55);padding:56px 28px 28
           </div>
         </div>
         <div class="ath-card" data-cat="junior">
-          <div class="ath-photo">KB<span class="ath-flag">🇯🇲</span></div>
+          <div class="ath-photo">KB<span class="ath-flag"><svg class="flag-jm" role="img" aria-label="Jamaica"><use href="#i-flag-jm"/></svg></span></div>
           <div class="ath-body">
             <div class="ath-name">K'nedy Bentho</div>
             <div class="ath-cat">Cadet — Kyorugi · Age 10 · Female · Light-Heavyweight</div>
@@ -1251,7 +1292,7 @@ footer{background:var(--black);color:rgba(255,255,255,0.55);padding:56px 28px 28
           </div>
         </div>
         <div class="ath-card" data-cat="junior">
-          <div class="ath-photo">KnB<span class="ath-flag">🇯🇲</span></div>
+          <div class="ath-photo">KnB<span class="ath-flag"><svg class="flag-jm" role="img" aria-label="Jamaica"><use href="#i-flag-jm"/></svg></span></div>
           <div class="ath-body">
             <div class="ath-name">Kende Bentho</div>
             <div class="ath-cat">Cadet — Kyorugi · Age 12</div>
@@ -1262,7 +1303,7 @@ footer{background:var(--black);color:rgba(255,255,255,0.55);padding:56px 28px 28
           </div>
         </div>
         <div class="ath-card" data-cat="junior">
-          <div class="ath-photo">GM<span class="ath-flag">🇯🇲</span></div>
+          <div class="ath-photo">GM<span class="ath-flag"><svg class="flag-jm" role="img" aria-label="Jamaica"><use href="#i-flag-jm"/></svg></span></div>
           <div class="ath-body">
             <div class="ath-name">Garth Myrie</div>
             <div class="ath-cat">Junior — Kyorugi · Age 16</div>
@@ -1273,7 +1314,7 @@ footer{background:var(--black);color:rgba(255,255,255,0.55);padding:56px 28px 28
           </div>
         </div>
         <div class="ath-card" data-cat="junior">
-          <div class="ath-photo">MB<span class="ath-flag">🇯🇲</span></div>
+          <div class="ath-photo">MB<span class="ath-flag"><svg class="flag-jm" role="img" aria-label="Jamaica"><use href="#i-flag-jm"/></svg></span></div>
           <div class="ath-body">
             <div class="ath-name">Maleek Beckford</div>
             <div class="ath-cat">Junior — Kyorugi · Age 15 · Male</div>
@@ -1284,7 +1325,7 @@ footer{background:var(--black);color:rgba(255,255,255,0.55);padding:56px 28px 28
           </div>
         </div>
         <div class="ath-card" data-cat="senior">
-          <div class="ath-photo">AN<span class="ath-flag">🇯🇲</span></div>
+          <div class="ath-photo">AN<span class="ath-flag"><svg class="flag-jm" role="img" aria-label="Jamaica"><use href="#i-flag-jm"/></svg></span></div>
           <div class="ath-body">
             <div class="ath-name">Anaxana Natto</div>
             <div class="ath-cat">Senior — Kyorugi · Age 19 · Female</div>
@@ -1295,7 +1336,7 @@ footer{background:var(--black);color:rgba(255,255,255,0.55);padding:56px 28px 28
           </div>
         </div>
         <div class="ath-card" data-cat="senior">
-          <div class="ath-photo">AN<span class="ath-flag">🇯🇲</span></div>
+          <div class="ath-photo">AN<span class="ath-flag"><svg class="flag-jm" role="img" aria-label="Jamaica"><use href="#i-flag-jm"/></svg></span></div>
           <div class="ath-body">
             <div class="ath-name">Alexandra Natto</div>
             <div class="ath-cat">Senior — Kyorugi · Age 19 · Female</div>
@@ -1441,7 +1482,7 @@ footer{background:var(--black);color:rgba(255,255,255,0.55);padding:56px 28px 28
 
       <!-- Roadmap pathway banner -->
       <div style="background:var(--black);border-radius:12px;padding:24px 32px;margin-bottom:40px;border:1px solid rgba(254,209,0,0.15);display:flex;align-items:center;gap:16px;flex-wrap:wrap">
-        <div style="font-family:var(--font-d);font-size:22px;color:var(--gold);flex-shrink:0">🏆 2026 OLYMPIC PATHWAY</div>
+        <div style="font-family:var(--font-d);font-size:22px;color:var(--gold);flex-shrink:0"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-trophy"/></svg> 2026 OLYMPIC PATHWAY</div>
         <div style="flex:1;display:flex;align-items:center;gap:8px;flex-wrap:wrap">
           <span style="font-family:var(--font-h);font-size:10px;letter-spacing:1.5px;color:white;background:rgba(0,119,73,0.3);border:1px solid var(--green);padding:4px 12px;border-radius:20px">US Open ✓</span>
           <span style="color:rgba(255,255,255,0.3);font-size:12px">→</span>
@@ -1469,11 +1510,11 @@ footer{background:var(--black);color:rgba(255,255,255,0.55);padding:56px 28px 28
             </div>
           </div>
           <div class="ev-body">
-            <div class="ev-detail"><span class="ev-icon">📍</span>Las Vegas Convention Center · Mar 5–8, 2026</div>
-            <div class="ev-detail"><span class="ev-icon">👥</span>9 Athletes — Jamaica's Largest International Team Ever</div>
-            <div class="ev-detail"><span class="ev-icon">⭐</span>Damar Walker &amp; Sabrina Allen — Youth Olympics Candidates</div>
-            <div class="ev-detail"><span class="ev-icon">🎯</span>G2 WT World Ranking Points · Dakar 2026 Pathway Event</div>
-            <div class="ev-detail"><span class="ev-icon">🏅</span>Performance Director: Grandmaster Young In Bang, 7th Dan</div>
+            <div class="ev-detail"><span class="ev-icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-map-pin"/></svg></span>Las Vegas Convention Center · Mar 5–8, 2026</div>
+            <div class="ev-detail"><span class="ev-icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-users"/></svg></span>9 Athletes — Jamaica's Largest International Team Ever</div>
+            <div class="ev-detail"><span class="ev-icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-star"/></svg></span>Damar Walker &amp; Sabrina Allen — Youth Olympics Candidates</div>
+            <div class="ev-detail"><span class="ev-icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-target"/></svg></span>G2 WT World Ranking Points · Dakar 2026 Pathway Event</div>
+            <div class="ev-detail"><span class="ev-icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-medal"/></svg></span>Performance Director: Grandmaster Young In Bang, 7th Dan</div>
             <span class="ev-status s-completed">Completed</span>
           </div>
         </div>
@@ -1488,11 +1529,11 @@ footer{background:var(--black);color:rgba(255,255,255,0.55);padding:56px 28px 28
             </div>
           </div>
           <div class="ev-body">
-            <div class="ev-detail"><span class="ev-icon">📍</span>Humo Arena, Tashkent · Apr 12–17, 2026</div>
-            <div class="ev-detail"><span class="ev-icon">👤</span>Damar Walker (M-63kg) · Coach: Master Kenroy Clarke</div>
-            <div class="ev-detail"><span class="ev-icon">🌍</span>80+ Countries · World's Premier Junior Championship</div>
-            <div class="ev-detail"><span class="ev-icon">⭐</span>Youth Olympics Pathway — WT-Recognised Junior Event</div>
-            <div class="ev-detail"><span class="ev-icon">🎯</span>Critical Ranking Points · Dakar 2026 Qualification</div>
+            <div class="ev-detail"><span class="ev-icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-map-pin"/></svg></span>Humo Arena, Tashkent · Apr 12–17, 2026</div>
+            <div class="ev-detail"><span class="ev-icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-user"/></svg></span>Damar Walker (M-63kg) · Coach: Master Kenroy Clarke</div>
+            <div class="ev-detail"><span class="ev-icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-globe"/></svg></span>80+ Countries · World's Premier Junior Championship</div>
+            <div class="ev-detail"><span class="ev-icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-star"/></svg></span>Youth Olympics Pathway — WT-Recognised Junior Event</div>
+            <div class="ev-detail"><span class="ev-icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-target"/></svg></span>Critical Ranking Points · Dakar 2026 Qualification</div>
             <span class="ev-status s-upcoming">Upcoming</span>
           </div>
         </div>
@@ -1507,10 +1548,10 @@ footer{background:var(--black);color:rgba(255,255,255,0.55);padding:56px 28px 28
             </div>
           </div>
           <div class="ev-body">
-            <div class="ev-detail"><span class="ev-icon">📍</span>Santo Domingo, Dominican Republic · Apr 7–10, 2026</div>
-            <div class="ev-detail"><span class="ev-icon">👤</span>Brandon Sealy — Senior Division</div>
-            <div class="ev-detail"><span class="ev-icon">🎯</span>Secure Jamaica's Spot at CAC Games 2026</div>
-            <div class="ev-detail"><span class="ev-icon">🏅</span>CAC Games Qualification · 2028 Olympic Pathway</div>
+            <div class="ev-detail"><span class="ev-icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-map-pin"/></svg></span>Santo Domingo, Dominican Republic · Apr 7–10, 2026</div>
+            <div class="ev-detail"><span class="ev-icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-user"/></svg></span>Brandon Sealy — Senior Division</div>
+            <div class="ev-detail"><span class="ev-icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-target"/></svg></span>Secure Jamaica's Spot at CAC Games 2026</div>
+            <div class="ev-detail"><span class="ev-icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-medal"/></svg></span>CAC Games Qualification · 2028 Olympic Pathway</div>
             <span class="ev-status s-upcoming">Upcoming</span>
           </div>
         </div>
@@ -1525,10 +1566,10 @@ footer{background:var(--black);color:rgba(255,255,255,0.55);padding:56px 28px 28
             </div>
           </div>
           <div class="ev-body">
-            <div class="ev-detail"><span class="ev-icon">📍</span>Rio de Janeiro, Brazil · May 8–10, 2026</div>
-            <div class="ev-detail"><span class="ev-icon">👥</span>Cadet, Junior &amp; Senior — Team Jamaica</div>
-            <div class="ev-detail"><span class="ev-icon">🌎</span>Top-Ranked Athletes from Across the Americas</div>
-            <div class="ev-detail"><span class="ev-icon">🎯</span>Continental Championship · Ranking Points</div>
+            <div class="ev-detail"><span class="ev-icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-map-pin"/></svg></span>Rio de Janeiro, Brazil · May 8–10, 2026</div>
+            <div class="ev-detail"><span class="ev-icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-users"/></svg></span>Cadet, Junior &amp; Senior — Team Jamaica</div>
+            <div class="ev-detail"><span class="ev-icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-globe"/></svg></span>Top-Ranked Athletes from Across the Americas</div>
+            <div class="ev-detail"><span class="ev-icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-target"/></svg></span>Continental Championship · Ranking Points</div>
             <span class="ev-status s-upcoming">Upcoming</span>
           </div>
         </div>
@@ -1543,10 +1584,10 @@ footer{background:var(--black);color:rgba(255,255,255,0.55);padding:56px 28px 28
             </div>
           </div>
           <div class="ev-body">
-            <div class="ev-detail"><span class="ev-icon">🏅</span>IOC Youth Olympic Games — Taekwondo</div>
-            <div class="ev-detail"><span class="ev-icon">⭐</span>Damar Walker (M-63kg) &amp; Sabrina Allen (F-59kg)</div>
-            <div class="ev-detail"><span class="ev-icon">🎯</span>Qualification via WT Youth Rankings · Oct–Nov 2026</div>
-            <div class="ev-detail"><span class="ev-icon">🇯🇲</span>Jamaica's First Dual Youth Olympics Candidates</div>
+            <div class="ev-detail"><span class="ev-icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-medal"/></svg></span>IOC Youth Olympic Games — Taekwondo</div>
+            <div class="ev-detail"><span class="ev-icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-star"/></svg></span>Damar Walker (M-63kg) &amp; Sabrina Allen (F-59kg)</div>
+            <div class="ev-detail"><span class="ev-icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-target"/></svg></span>Qualification via WT Youth Rankings · Oct–Nov 2026</div>
+            <div class="ev-detail"><span class="ev-icon"><svg class="flag-jm" role="img" aria-label="Jamaica"><use href="#i-flag-jm"/></svg></span>Jamaica's First Dual Youth Olympics Candidates</div>
             <span class="ev-status s-pathway">Qualification Pathway Active</span>
           </div>
         </div>
@@ -1561,10 +1602,10 @@ footer{background:var(--black);color:rgba(255,255,255,0.55);padding:56px 28px 28
             </div>
           </div>
           <div class="ev-body">
-            <div class="ev-detail"><span class="ev-icon">🌎</span>Central America &amp; Caribbean · Nov 2026</div>
-            <div class="ev-detail"><span class="ev-icon">👥</span>Anaxana &amp; Alexandra Natto · Brandon Sealy</div>
-            <div class="ev-detail"><span class="ev-icon">🎯</span>2028 Los Angeles Olympics Qualification Pathway</div>
-            <div class="ev-detail"><span class="ev-icon">🏅</span>Senior Division · 3-Athlete Jamaica Team</div>
+            <div class="ev-detail"><span class="ev-icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-globe"/></svg></span>Central America &amp; Caribbean · Nov 2026</div>
+            <div class="ev-detail"><span class="ev-icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-users"/></svg></span>Anaxana &amp; Alexandra Natto · Brandon Sealy</div>
+            <div class="ev-detail"><span class="ev-icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-target"/></svg></span>2028 Los Angeles Olympics Qualification Pathway</div>
+            <div class="ev-detail"><span class="ev-icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-medal"/></svg></span>Senior Division · 3-Athlete Jamaica Team</div>
             <span class="ev-status s-upcoming">Upcoming</span>
           </div>
         </div>
@@ -1579,10 +1620,10 @@ footer{background:var(--black);color:rgba(255,255,255,0.55);padding:56px 28px 28
             </div>
           </div>
           <div class="ev-body">
-            <div class="ev-detail"><span class="ev-icon">🌎</span>Barranquilla, Colombia · 2027</div>
-            <div class="ev-detail"><span class="ev-icon">🎯</span>Major LA 2028 Olympic Qualification Event</div>
-            <div class="ev-detail"><span class="ev-icon">👥</span>Senior National Team — Jamaica</div>
-            <div class="ev-detail"><span class="ev-icon">🏅</span>Continental Championship · Olympic Points</div>
+            <div class="ev-detail"><span class="ev-icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-globe"/></svg></span>Barranquilla, Colombia · 2027</div>
+            <div class="ev-detail"><span class="ev-icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-target"/></svg></span>Major LA 2028 Olympic Qualification Event</div>
+            <div class="ev-detail"><span class="ev-icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-users"/></svg></span>Senior National Team — Jamaica</div>
+            <div class="ev-detail"><span class="ev-icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-medal"/></svg></span>Continental Championship · Olympic Points</div>
             <span class="ev-status s-upcoming">Planning Phase</span>
           </div>
         </div>
@@ -1597,10 +1638,10 @@ footer{background:var(--black);color:rgba(255,255,255,0.55);padding:56px 28px 28
             </div>
           </div>
           <div class="ev-body">
-            <div class="ev-detail"><span class="ev-icon">📍</span>Kingston, Jamaica</div>
-            <div class="ev-detail"><span class="ev-icon">👥</span>Open to All WTJ Member Schools</div>
-            <div class="ev-detail"><span class="ev-icon">🥋</span>Kyorugi &amp; Poomsae · All Age Divisions</div>
-            <div class="ev-detail"><span class="ev-icon">🏅</span>National Selection · Kukkiwon Grading</div>
+            <div class="ev-detail"><span class="ev-icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-map-pin"/></svg></span>Kingston, Jamaica</div>
+            <div class="ev-detail"><span class="ev-icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-users"/></svg></span>Open to All WTJ Member Schools</div>
+            <div class="ev-detail"><span class="ev-icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-swords"/></svg></span>Kyorugi &amp; Poomsae · All Age Divisions</div>
+            <div class="ev-detail"><span class="ev-icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-medal"/></svg></span>National Selection · Kukkiwon Grading</div>
             <span class="ev-status s-upcoming">Date TBA</span>
           </div>
         </div>
@@ -1615,10 +1656,10 @@ footer{background:var(--black);color:rgba(255,255,255,0.55);padding:56px 28px 28
             </div>
           </div>
           <div class="ev-body">
-            <div class="ev-detail"><span class="ev-icon">🏅</span>Olympic Games — Taekwondo · Los Angeles 2028</div>
-            <div class="ev-detail"><span class="ev-icon">🇯🇲</span>Jamaica's Long-Term Olympic Target</div>
-            <div class="ev-detail"><span class="ev-icon">🎯</span>Via CAC Games + Pan American Games Qualification</div>
-            <div class="ev-detail"><span class="ev-icon">⭐</span>Natto Sisters · Brandon Sealy · National Senior Team</div>
+            <div class="ev-detail"><span class="ev-icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-medal"/></svg></span>Olympic Games — Taekwondo · Los Angeles 2028</div>
+            <div class="ev-detail"><span class="ev-icon"><svg class="flag-jm" role="img" aria-label="Jamaica"><use href="#i-flag-jm"/></svg></span>Jamaica's Long-Term Olympic Target</div>
+            <div class="ev-detail"><span class="ev-icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-target"/></svg></span>Via CAC Games + Pan American Games Qualification</div>
+            <div class="ev-detail"><span class="ev-icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-star"/></svg></span>Natto Sisters · Brandon Sealy · National Senior Team</div>
             <span class="ev-status s-pathway">Long-Term Target</span>
           </div>
         </div>
@@ -1659,7 +1700,7 @@ footer{background:var(--black);color:rgba(255,255,255,0.55);padding:56px 28px 28
             <a href="https://jamaica-gleaner.com/article/sports/20260321/team-jamaica-shows-grit-2026-us-open-taekwondo-champs" target="_blank" style="font-family:var(--font-h);font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);font-weight:700">Read Full Article ↗</a>
           </div>
         </div>
-        <div class="news-hero-img">🥋</div>
+        <div class="news-hero-img"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-swords"/></svg></div>
       </div>
 
       <!-- Latest Stories -->
@@ -1668,7 +1709,7 @@ footer{background:var(--black);color:rgba(255,255,255,0.55);padding:56px 28px 28
 
         <!-- Previous featured — US Open recap -->
         <div class="news-card">
-          <div class="news-img">🏆</div>
+          <div class="news-img"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-trophy"/></svg></div>
           <div class="news-body">
             <div class="news-cat">International Competition</div>
             <div class="news-title">Jamaica Fields Largest-Ever International Team at US Open</div>
@@ -1682,7 +1723,7 @@ footer{background:var(--black);color:rgba(255,255,255,0.55);padding:56px 28px 28
 
         <!-- CAC Qualifiers update — confirmed from article -->
         <div class="news-card">
-          <div class="news-img">🌎</div>
+          <div class="news-img"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-globe"/></svg></div>
           <div class="news-body">
             <div class="news-cat">Upcoming Competition</div>
             <div class="news-title">Sealy Heads to Santo Domingo for CAC Games Qualifiers</div>
@@ -1696,7 +1737,7 @@ footer{background:var(--black);color:rgba(255,255,255,0.55);padding:56px 28px 28
 
         <!-- Pan American Championships update -->
         <div class="news-card">
-          <div class="news-img">🇧🇷</div>
+          <div class="news-img"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-globe"/></svg></div>
           <div class="news-body">
             <div class="news-cat">Upcoming Competition</div>
             <div class="news-title">Team Jamaica Eyes Pan American Championships in Rio</div>
@@ -1710,7 +1751,7 @@ footer{background:var(--black);color:rgba(255,255,255,0.55);padding:56px 28px 28
 
         <!-- Youth Olympics -->
         <div class="news-card">
-          <div class="news-img">⭐</div>
+          <div class="news-img"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-star"/></svg></div>
           <div class="news-body">
             <div class="news-cat">Youth Olympic Games</div>
             <div class="news-title">Road to Dakar 2026 Is Officially Under Way</div>
@@ -1724,7 +1765,7 @@ footer{background:var(--black);color:rgba(255,255,255,0.55);padding:56px 28px 28
 
         <!-- Balli Canada Open Bronze — Jamaica Gleaner Mar 4 -->
         <div class="news-card">
-          <div class="news-img">🥉</div>
+          <div class="news-img"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-medal"/></svg></div>
           <div class="news-body">
             <div class="news-cat">Competition Result</div>
             <div class="news-title">Balli Mines Bronze for Team Jamaica at 2026 Canada Open G2</div>
@@ -1738,7 +1779,7 @@ footer{background:var(--black);color:rgba(255,255,255,0.55);padding:56px 28px 28
 
         <!-- Sealy JOA praise — Inside The Games / SportMax 2022 -->
         <div class="news-card">
-          <div class="news-img">🏛️</div>
+          <div class="news-img"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-landmark"/></svg></div>
           <div class="news-body">
             <div class="news-cat">Federation Recognition</div>
             <div class="news-title">JOA President Samuda Hails Sealy as Jamaica's Taekwondo Star</div>
@@ -1752,7 +1793,7 @@ footer{background:var(--black);color:rgba(255,255,255,0.55);padding:56px 28px 28
 
         <!-- Sealy Princeton / background profile -->
         <div class="news-card">
-          <div class="news-img">🎓</div>
+          <div class="news-img"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-graduation-cap"/></svg></div>
           <div class="news-body">
             <div class="news-cat">Athlete Profile</div>
             <div class="news-title">Ivy League & International Champion: The Brandon Sealy Story</div>
@@ -1766,7 +1807,7 @@ footer{background:var(--black);color:rgba(255,255,255,0.55);padding:56px 28px 28
 
         <!-- Clarke calls on corporate Jamaica -->
         <div class="news-card">
-          <div class="news-img">📣</div>
+          <div class="news-img"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-megaphone"/></svg></div>
           <div class="news-body">
             <div class="news-cat">Federation Statement</div>
             <div class="news-title">Clarke Calls on Corporate Jamaica to Partner with WTJ</div>
@@ -1780,7 +1821,7 @@ footer{background:var(--black);color:rgba(255,255,255,0.55);padding:56px 28px 28
 
         <!-- School update -->
         <div class="news-card">
-          <div class="news-img">🏫</div>
+          <div class="news-img"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-school"/></svg></div>
           <div class="news-body">
             <div class="news-cat">School Update</div>
             <div class="news-title">WTM Student Portal Launches at worldtkdmandeville.com</div>
@@ -1838,7 +1879,7 @@ footer{background:var(--black);color:rgba(255,255,255,0.55);padding:56px 28px 28
 
         <!-- School / Club card (featured) -->
         <div class="mem-card featured">
-          <span class="mem-badge badge-school">⭐ School / Club</span>
+          <span class="mem-badge badge-school"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-star"/></svg> School / Club</span>
           <div class="mem-type">School Affiliation</div>
           <div class="mem-price-row">
             <div class="mem-price">Contact Us</div>
@@ -1915,56 +1956,56 @@ footer{background:var(--black);color:rgba(255,255,255,0.55);padding:56px 28px 28
           <p class="contact-info-sub">Our team responds to all inquiries within 2 business days. For urgent competition matters, please mention this in your subject line.</p>
 
           <div class="contact-block">
-            <div class="c-icon">🏛️</div>
+            <div class="c-icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-landmark"/></svg></div>
             <div class="c-text">
               <div class="c-label">Organization</div>
               <div class="c-val">World Taekwondo Jamaica (WTJ / WKTJ)</div>
             </div>
           </div>
           <div class="contact-block">
-            <div class="c-icon">👤</div>
+            <div class="c-icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-user"/></svg></div>
             <div class="c-text">
               <div class="c-label">President</div>
               <div class="c-val">Master Kenroy Clarke</div>
             </div>
           </div>
           <div class="contact-block">
-            <div class="c-icon">✉️</div>
+            <div class="c-icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-mail"/></svg></div>
             <div class="c-text">
               <div class="c-label">Email</div>
               <div class="c-val"><a href="mailto:info@worldtaekwondojamaica.com">info@worldtaekwondojamaica.com</a></div>
             </div>
           </div>
           <div class="contact-block">
-            <div class="c-icon">📍</div>
+            <div class="c-icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-map-pin"/></svg></div>
             <div class="c-text">
               <div class="c-label">Headquarters</div>
               <div class="c-val">Kingston, Jamaica</div>
             </div>
           </div>
           <div class="contact-block">
-            <div class="c-icon">🏫</div>
+            <div class="c-icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-school"/></svg></div>
             <div class="c-text">
               <div class="c-label">WTM School</div>
               <div class="c-val">Church Teachers' College, Mandeville, Manchester</div>
             </div>
           </div>
           <div class="contact-block">
-            <div class="c-icon">🌐</div>
+            <div class="c-icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-globe"/></svg></div>
             <div class="c-text">
               <div class="c-label">WTM Student Portal</div>
               <div class="c-val"><a href="https://portal.worldtkdmandeville.com" target="_blank">portal.worldtkdmandeville.com</a></div>
             </div>
           </div>
           <div class="contact-block">
-            <div class="c-icon">🤝</div>
+            <div class="c-icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-handshake"/></svg></div>
             <div class="c-text">
               <div class="c-label">Affiliation</div>
               <div class="c-val">World Taekwondo MNA · Jamaica Olympic Association</div>
             </div>
           </div>
           <div class="contact-block">
-            <div class="c-icon">🌏</div>
+            <div class="c-icon"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-globe"/></svg></div>
             <div class="c-text">
               <div class="c-label">Partners</div>
               <div class="c-val">Kukkiwon · Korean Embassy Jamaica · SDF Jamaica</div>
