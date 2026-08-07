@@ -1,0 +1,97 @@
+name: Deploy to Cloudflare Pages
+
+# Every push to main rebuilds the routed pages and publishes them.
+# Pull requests get a preview deployment on their own URL, so a change can be
+# looked at before it reaches the live site.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  deployments: write
+  pull-requests: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      # Publishing is skipped until all three repository settings exist, so the
+      # build and its checks still run — and still pass — before Cloudflare is
+      # wired up. Without this the workflow fails on every push from the moment
+      # it lands, which says nothing about whether the site is actually broken.
+      CONFIGURED: ${{ secrets.CLOUDFLARE_API_TOKEN != ''
+        && secrets.CLOUDFLARE_ACCOUNT_ID != ''
+        && vars.CLOUDFLARE_PROJECT_NAME != '' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      # The nine page files are generated. Rebuilding and diffing catches the
+      # case where someone edited a generated index.html instead of the source:
+      # their change would otherwise be silently overwritten on the next build.
+      - name: Rebuild and check the committed output is current
+        run: |
+          python3 build.py
+          if ! git diff --quiet; then
+            echo "::error::Generated files are out of date with src/site.html."
+            echo "Someone edited a generated file directly, or forgot to run build.py."
+            echo "Fix: edit src/site.html, run 'python3 build.py', commit the result."
+            git diff --stat
+            exit 1
+          fi
+          echo "Generated files match src/site.html."
+
+      # Assemble only what the browser needs. src/ and build.py stay out of the
+      # deployment so they are not served publicly.
+      - name: Assemble the deployable tree
+        run: |
+          mkdir -p dist
+          cp -r index.html styles.css app.js logo.jpg og-image.jpg \
+                robots.txt sitemap.xml _headers \
+                about executive athletes schools events news membership contact \
+                dist/
+          echo "Deploying $(find dist -type f | wc -l) files:"
+          find dist -type f | sort
+
+      - name: Verify every route is present
+        run: |
+          missing=0
+          for f in index.html about/index.html executive/index.html athletes/index.html \
+                   schools/index.html events/index.html news/index.html \
+                   membership/index.html contact/index.html \
+                   styles.css app.js logo.jpg og-image.jpg robots.txt sitemap.xml; do
+            [ -f "dist/$f" ] || { echo "::error::missing dist/$f"; missing=1; }
+          done
+          exit $missing
+
+      - name: Publish
+        if: env.CONFIGURED == 'true'
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: >-
+            pages deploy dist
+            --project-name=${{ vars.CLOUDFLARE_PROJECT_NAME }}
+            --branch=${{ github.head_ref || github.ref_name }}
+
+      - name: Explain why publishing was skipped
+        if: env.CONFIGURED != 'true'
+        run: |
+          echo "::notice::Built and verified, but not published — Cloudflare is not configured yet."
+          echo "Set these in Settings -> Secrets and variables -> Actions:"
+          echo "  secret   CLOUDFLARE_API_TOKEN     (Cloudflare -> My Profile -> API Tokens)"
+          echo "  secret   CLOUDFLARE_ACCOUNT_ID    (Workers & Pages -> Account ID)"
+          echo "  variable CLOUDFLARE_PROJECT_NAME  (the Pages project name)"
+          echo "See DEPLOY.md. This step will disappear once all three are present."

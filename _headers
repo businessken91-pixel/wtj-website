@@ -1,0 +1,33 @@
+# Cloudflare Pages reads this file to set response headers.
+# https://developers.cloudflare.com/pages/configuration/headers/
+
+# Security headers for every response.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+  Permissions-Policy: geolocation=(), microphone=(), camera=()
+
+# The HTML is regenerated on every deploy, so it must not be cached hard.
+# must-revalidate lets the browser reuse it only after checking with the origin.
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+/
+  Cache-Control: public, max-age=0, must-revalidate
+
+# Shared assets are what make the multi-page split cheap: they are fetched once
+# and reused across all nine pages. A day of caching with revalidation keeps
+# repeat visits fast without stranding anyone on a stale stylesheet.
+/styles.css
+  Cache-Control: public, max-age=86400, must-revalidate
+
+/app.js
+  Cache-Control: public, max-age=86400, must-revalidate
+
+# Images change rarely.
+/logo.jpg
+  Cache-Control: public, max-age=604800
+
+/og-image.jpg
+  Cache-Control: public, max-age=604800
