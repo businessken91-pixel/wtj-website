@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://worldtaekwondojamaica.com/sitemap.xml
