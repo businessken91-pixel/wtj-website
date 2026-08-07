@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  The site is a single-page app: About, Athletes, Events and the rest are
+  views swapped by showPage() behind one URL, so there is exactly one
+  crawlable address to list here. Giving each view its own route would let
+  them be indexed separately — see the note in the pull request.
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://worldtaekwondojamaica.com/</loc>
+    <lastmod>2026-08-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+</urlset>
